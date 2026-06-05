@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Handwritten Study Notes Generator</title>
+    
+    <!-- Google Fonts for UI and Handwriting styles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Caveat:wght@400;700&family=Gochi+Hand&family=Outfit:wght@300;400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for UI Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- LEFT CONTROL PANEL (Glassmorphic Dashboard) -->
+        <aside class="control-panel">
+            <header class="panel-header">
+                <div class="logo">
+                    <i class="fa-solid fa-pen-nib logo-icon"></i>
+                    <h1>Notebook Generator</h1>
+                </div>
+                <p class="subtitle">Convert content into ultra-realistic handwritten topper's study notes.</p>
+            </header>
+            
+            <div class="panel-content">
+                <!-- Source Input Tabs -->
+                <div class="input-tabs">
+                    <button class="tab-btn active" data-tab="youtube-tab">
+                        <i class="fa-brands fa-youtube"></i> YouTube
+                    </button>
+                    <button class="tab-btn" data-tab="text-tab">
+                        <i class="fa-solid fa-file-text"></i> Transcript
+                    </button>
+                    <button class="tab-btn" data-tab="pdf-tab">
+                        <i class="fa-solid fa-file-pdf"></i> PDF File
+                    </button>
+                </div>
+                
+                <!-- Tab Contents -->
+                <div class="tab-panes">
+                    <!-- YouTube Tab -->
+                    <div class="tab-pane active" id="youtube-tab">
+                        <div class="form-group">
+                            <label for="youtube-url">YouTube Video Link</label>
+                            <div class="input-wrapper">
+                                <i class="fa-brands fa-youtube input-icon-left"></i>
+                                <input type="url" id="youtube-url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off">
+                            </div>
+                            <span class="input-help">The app will extract the transcript.</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Text Tab -->
+                    <div class="tab-pane" id="text-tab">
+                        <div class="form-group">
+                            <label for="custom-text">Paste Transcript or Text</label>
+                            <textarea id="custom-text" placeholder="Paste your study materials, transcripts, lecture notes, textbook chapters, or copies here..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- PDF Tab -->
+                    <div class="tab-pane" id="pdf-tab">
+                        <div class="form-group">
+                            <label for="pdf-file">Upload Lecture PDF / Slides</label>
+                            <div class="input-wrapper" style="border: 2px dashed var(--input-border); padding: 16px; border-radius: 8px; text-align: center; background: rgba(30, 41, 59, 0.3);">
+                                <input type="file" id="pdf-file" accept=".pdf" style="display: none;">
+                                <label for="pdf-file" style="cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--text-muted); text-transform: none; font-size: 13px;">
+                                    <i class="fa-solid fa-cloud-arrow-up" style="font-size: 28px; color: var(--accent-primary);"></i>
+                                    <span id="pdf-file-label">Click to choose a PDF file</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <hr class="divider">
+                
+                <!-- AI Mode Toggle & Settings Section -->
+                <section class="section-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                        <h3 class="section-title" style="margin: 0; display: flex; align-items: center; gap: 8px;">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> AI Enhancements
+                        </h3>
+                        <label class="checkbox-container" style="margin: 0; padding: 0; text-transform: none; letter-spacing: 0; width: auto; display: flex; align-items: center;">
+                            <input type="checkbox" id="enable-ai">
+                            <div class="checkmark-box" style="margin: 0;"></div>
+                        </label>
+                    </div>
+                    
+                    <div id="ai-settings-container" style="display: none; flex-direction: column; gap: 12px; margin-top: 6px;">
+                        <div class="form-row">
+                            <div class="form-group half">
+                                <label for="api-provider">Provider</label>
+                                <select id="api-provider">
+                                    <option value="gemini" selected>Google Gemini</option>
+                                    <option value="openai">OpenAI</option>
+                                </select>
+                            </div>
+                            <div class="form-group half">
+                                <label for="api-model">AI Model</label>
+                                <select id="api-model">
+                                    <!-- Will be populated dynamically based on provider -->
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="api-key">API Key</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-lock input-icon-left"></i>
+                                <input type="password" id="api-key" placeholder="Enter API Key" autocomplete="off">
+                                <button type="button" id="toggle-key-visibility" class="input-action-btn">
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+                            </div>
+                            <span class="input-help warning">
+                                <i class="fa-solid fa-gift"></i>
+                                <a href="https://aistudio.google.com/" target="_blank" style="color: var(--accent-primary); text-decoration: underline;">Get free Gemini Key (30s)</a>
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div id="heuristic-notice" style="font-size: 11.5px; color: var(--text-muted); line-height: 1.4; margin-top: 4px;">
+                        <i class="fa-solid fa-circle-info" style="color: var(--accent-primary); margin-right: 4px;"></i>
+                        Running in <strong>offline heuristic mode</strong> (100% free, no API key). Check the box above to enable AI-powered study notes.
+                    </div>
+                </section>
+                
+                <!-- Handwriting Aesthetics Settings -->
+                <section class="section-card">
+                    <h3 class="section-title"><i class="fa-solid fa-sliders"></i> Handwriting Style</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label for="handwriting-font">Handwriting Font</label>
+                            <select id="handwriting-font">
+                                <option value="font-caveat" selected>Caveat (Gel Pen)</option>
+                                <option value="font-gochi">Gochi Hand (Casual)</option>
+                                <option value="font-architect">Architect's Daughter</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group half">
+                            <label for="ink-color">Pen Ink Color</label>
+                            <select id="ink-color">
+                                <option value="ink-blue" selected>Gel Blue (Standard)</option>
+                                <option value="ink-navy">Royal Navy Blue</option>
+                                <option value="ink-black">Gel Black</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label for="line-spacing">Notebook Lines Spacing</label>
+                            <select id="line-spacing">
+                                <option value="spacing-compact">Compact</option>
+                                <option value="spacing-normal" selected>Normal</option>
+                                <option value="spacing-wide">Wide (Lined)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group half">
+                            <label for="handwriting-size">Font Size</label>
+                            <select id="handwriting-size">
+                                <option value="size-small">Small</option>
+                                <option value="size-medium" selected>Medium</option>
+                                <option value="size-large">Large</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="settings-checkboxes">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="enable-jitter" checked>
+                            <span class="checkmark-box"></span>
+                            Enable handwriting jitter (imperfect word-by-word rotation & height)
+                        </label>
+                        
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="draw-ruled-lines" checked>
+                            <span class="checkmark-box"></span>
+                            Draw notebook ruled lines
+                        </label>
+                        
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="add-doodles" checked>
+                            <span class="checkmark-box"></span>
+                            Add random doodles & exam callouts in margins
+                        </label>
+                    </div>
+                </section>
+                
+                <!-- Action Button -->
+                <button type="button" id="btn-generate" class="btn-primary">
+                    <span class="btn-text"><i class="fa-solid fa-pen-nib"></i> Generate Handwritten Notes</span>
+                    <div class="spinner"></div>
+                </button>
+                
+                <!-- Status/Progress Steps -->
+                <div class="generation-status" id="generation-status">
+                    <div class="status-step" id="step-transcript">
+                        <i class="fa-solid fa-circle-notch fa-spin step-spinner"></i>
+                        <i class="fa-solid fa-check step-check"></i>
+                        <span>Parsing input source...</span>
+                    </div>
+                    <div class="status-step" id="step-ai">
+                        <i class="fa-solid fa-circle-notch fa-spin step-spinner"></i>
+                        <i class="fa-solid fa-check step-check"></i>
+                        <span>Structuring notes...</span>
+                    </div>
+                    <div class="status-step" id="step-render">
+                        <i class="fa-solid fa-circle-notch fa-spin step-spinner"></i>
+                        <i class="fa-solid fa-check step-check"></i>
+                        <span>Simulating handwriting & pages...</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- RIGHT NOTEBOOK CANVAS VIEW -->
+        <main class="preview-area">
+            <header class="preview-header">
+                <div class="preview-title">
+                    <h2>Notebook Preview</h2>
+                    <span id="page-count-badge" class="badge">0 Pages</span>
+                </div>
+                
+                <div class="preview-actions">
+                    <div class="action-group">
+                        <button id="zoom-out" class="btn-secondary btn-icon" title="Zoom Out"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
+                        <span id="zoom-level">100%</span>
+                        <button id="zoom-in" class="btn-secondary btn-icon" title="Zoom In"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+                    </div>
+                    
+                    <div class="action-divider"></div>
+                    
+                    <div class="action-group">
+                        <button id="view-layout-toggle" class="btn-secondary" title="Toggle Double Page Spread">
+                            <i class="fa-solid fa-book-open"></i> <span>Double Page</span>
+                        </button>
+                    </div>
+
+                    <div class="action-divider"></div>
+
+                    <button id="btn-export-png" class="btn-secondary" disabled>
+                        <i class="fa-solid fa-image"></i> Export Images (PNG)
+                    </button>
+                    <button id="btn-export-pdf" class="btn-primary" disabled>
+                        <i class="fa-solid fa-file-pdf"></i> Export PDF
+                    </button>
+                </div>
+            </header>
+            
+            <!-- THE NOTEBOOK WRAPPER -->
+            <div class="notebook-viewport">
+                <div class="notebook-layout double-page" id="notebook-canvas">
+                    <!-- Placeholder state -->
+                    <div class="notebook-placeholder" id="notebook-placeholder">
+                        <div class="placeholder-art">
+                            <i class="fa-solid fa-book-open-reader"></i>
+                        </div>
+                        <h3>Your notebook is empty</h3>
+                        <p>Configure details on the left and hit <strong>Generate Study Notes</strong> to render a hand-drawn topper's style notebook.</p>
+                        <div class="doodle-decor">
+                            <span>⭐</span><span>💡</span><span>✏️</span><span>🎯</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- html2canvas and jsPDF for client-side note rendering and compiling -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <!-- Scripts -->
+    <script src="doodles.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

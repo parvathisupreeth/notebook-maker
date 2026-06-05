@@ -1,0 +1,1116 @@
+/* ==========================================
+   DESIGN SYSTEM & CONSTANTS
+   ========================================== */
+:root {
+    /* App UI Theme (Modern Slate/Indigo Dark Mode) */
+    --ui-bg: #0b0f19;
+    --panel-bg: rgba(21, 29, 47, 0.75);
+    --panel-border: rgba(255, 255, 255, 0.08);
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --accent-primary: #6366f1;
+    --accent-glow: rgba(99, 102, 241, 0.35);
+    --accent-success: #10b981;
+    --accent-warning: #f59e0b;
+    --accent-danger: #ef4444;
+    --input-bg: #1e293b;
+    --input-border: #334155;
+    --input-focus: #818cf8;
+    
+    /* Notebook Environment */
+    --desk-bg: radial-gradient(circle, #2a1b12 0%, #170f0a 100%);
+    --paper-bg: #fcfaf2; /* Soft Cream */
+    --line-color: #cde0f5; /* Gel pen blue line */
+    --margin-color: #fca5a5; /* Red margin line */
+    
+    /* Pen Styles */
+    --ink-blue: #1b3a82; /* Real blue gel pen */
+    --ink-navy: #0f1c3f; /* Deep navy */
+    --ink-black: #1a1a1a; /* Felt tip black */
+    --red-marker: #be123c; /* Red marker for headings */
+    --yellow-highlighter: rgba(253, 224, 71, 0.55);
+    
+    /* Blue gel pen doodle color */
+    --blue-doodle: #1d4ed8;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--ui-bg);
+    color: var(--text-main);
+    overflow: hidden;
+    height: 100vh;
+}
+
+/* ==========================================
+   APP SHELL LAYOUT
+   ========================================== */
+.app-container {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* ==========================================
+   LEFT PANEL (CONTROLS)
+   ========================================== */
+.control-panel {
+    background-color: var(--ui-bg);
+    border-right: 1px solid var(--panel-border);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    height: 100vh;
+    background: linear-gradient(180deg, #0b0f19 0%, #111827 100%);
+}
+
+.panel-header {
+    padding: 24px 24px 16px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.logo-icon {
+    font-size: 24px;
+    background: linear-gradient(135deg, #818cf8 0%, #6366f1 100%);
+    color: white;
+    padding: 10px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px var(--accent-glow);
+}
+
+.logo h1 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    background: linear-gradient(to right, #ffffff, #c7d2fe);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+.panel-content {
+    padding: 0 24px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.divider {
+    border: 0;
+    height: 1px;
+    background: var(--panel-border);
+    margin: 4px 0;
+}
+
+/* Form Styles */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-row {
+    display: flex;
+    gap: 12px;
+}
+
+.form-group.half {
+    flex: 1;
+}
+
+label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+input[type="url"],
+input[type="password"],
+select,
+textarea {
+    width: 100%;
+    background-color: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+input[type="url"]::placeholder,
+input[type="password"]::placeholder,
+textarea::placeholder {
+    color: #475569;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--input-focus);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+textarea {
+    height: 120px;
+    resize: none;
+    line-height: 1.5;
+}
+
+/* Tabs */
+.input-tabs {
+    display: flex;
+    background-color: rgba(30, 41, 59, 0.5);
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid var(--panel-border);
+}
+
+.tab-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    padding: 8px 12px;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+}
+
+.tab-btn.active {
+    background-color: var(--accent-primary);
+    color: white;
+    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.4);
+}
+
+.tab-panes .tab-pane {
+    display: none;
+}
+
+.tab-panes .tab-pane.active {
+    display: block;
+}
+
+/* Input Wrapper icons */
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon-left {
+    position: absolute;
+    left: 12px;
+    color: #475569;
+    font-size: 14px;
+}
+
+.input-wrapper input {
+    padding-left: 38px;
+}
+
+.input-action-btn {
+    position: absolute;
+    right: 10px;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 4px;
+}
+
+.input-action-btn:hover {
+    color: var(--text-main);
+}
+
+.input-help {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.input-help.warning {
+    color: var(--accent-warning);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Cards */
+.section-card {
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.section-title {
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #cbd5e1;
+}
+
+.section-title i {
+    color: var(--accent-primary);
+}
+
+/* Checkboxes */
+.settings-checkboxes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 12px;
+    color: #cbd5e1;
+    text-transform: none;
+    letter-spacing: 0;
+    user-select: none;
+    line-height: 1.4;
+}
+
+.checkbox-container input {
+    display: none;
+}
+
+.checkmark-box {
+    width: 16px;
+    height: 16px;
+    border: 1px solid var(--input-border);
+    background-color: var(--input-bg);
+    border-radius: 4px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    margin-top: 1px;
+}
+
+.checkbox-container:hover .checkmark-box {
+    border-color: var(--accent-primary);
+}
+
+.checkbox-container input:checked + .checkmark-box {
+    background-color: var(--accent-primary);
+    border-color: var(--accent-primary);
+}
+
+.checkbox-container input:checked + .checkmark-box::after {
+    content: "\f00c";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 10px;
+    color: white;
+}
+
+/* Buttons */
+.btn-primary {
+    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+    filter: brightness(1.1);
+}
+
+.btn-primary:active {
+    transform: translateY(1px);
+}
+
+.btn-primary:disabled {
+    background: #334155;
+    color: #64748b;
+    box-shadow: none;
+    cursor: not-allowed;
+    transform: none;
+    filter: none;
+}
+
+.btn-secondary {
+    background-color: rgba(30, 41, 59, 0.8);
+    border: 1px solid var(--panel-border);
+    color: #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background-color: #1e293b;
+    color: white;
+    border-color: #475569;
+}
+
+.btn-secondary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-icon {
+    padding: 8px 10px;
+}
+
+/* Status Loading Indicators */
+.generation-status {
+    background-color: rgba(15, 23, 42, 0.4);
+    border: 1px solid var(--panel-border);
+    border-radius: 8px;
+    padding: 12px;
+    display: none; /* Shown dynamically */
+    flex-direction: column;
+    gap: 10px;
+}
+
+.status-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.status-step .step-spinner {
+    color: var(--accent-primary);
+    display: none;
+}
+
+.status-step .step-check {
+    color: var(--accent-success);
+    display: none;
+}
+
+.status-step.running {
+    color: var(--text-main);
+    font-weight: 500;
+}
+
+.status-step.running .step-spinner {
+    display: block;
+}
+
+.status-step.completed {
+    color: #64748b;
+}
+
+.status-step.completed .step-check {
+    display: block;
+}
+
+/* Loading state for main button */
+.btn-primary.loading .btn-text {
+    display: none;
+}
+
+.btn-primary.loading .spinner {
+    display: block;
+}
+
+.spinner {
+    display: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+
+/* ==========================================
+   RIGHT PREVIEW PANEL
+   ========================================== */
+.preview-area {
+    background: var(--desk-bg);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+.preview-header {
+    background-color: rgba(15, 23, 42, 0.8);
+    border-bottom: 1px solid var(--panel-border);
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(8px);
+    z-index: 10;
+}
+
+.preview-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.preview-title h2 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.badge {
+    background-color: var(--accent-primary);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 20px;
+}
+
+.preview-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.action-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#zoom-level {
+    font-size: 13px;
+    font-weight: 600;
+    width: 45px;
+    text-align: center;
+}
+
+.action-divider {
+    width: 1px;
+    height: 20px;
+    background-color: var(--panel-border);
+}
+
+/* Notebook Viewport container */
+.notebook-viewport {
+    flex: 1;
+    overflow: auto;
+    padding: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar for Notebook view */
+.notebook-viewport::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+
+.notebook-viewport::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.25);
+}
+
+.notebook-viewport::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 6px;
+    border: 3px solid rgba(0,0,0,0.25);
+}
+
+.notebook-viewport::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* ==========================================
+   THE NOTEBOOK CANVAS & PAGES
+   ========================================== */
+.notebook-layout {
+    display: flex;
+    position: relative;
+    transform-origin: top center;
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    gap: 0;
+}
+
+/* Placeholder State */
+.notebook-placeholder {
+    width: 700px;
+    background-color: var(--paper-bg);
+    border-radius: 8px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+    padding: 60px 40px;
+    text-align: center;
+    color: #475569;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    min-height: 500px;
+}
+
+.placeholder-art {
+    font-size: 64px;
+    color: #94a3b8;
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.notebook-placeholder h3 {
+    font-size: 20px;
+    color: #1e293b;
+    font-weight: 600;
+}
+
+.notebook-placeholder p {
+    font-size: 14px;
+    color: #64748b;
+    max-width: 400px;
+    line-height: 1.6;
+}
+
+.doodle-decor {
+    font-size: 24px;
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+    opacity: 0.6;
+}
+
+/* Physical Notebook Page Structure (A4-like Aspect Ratio) */
+.notebook-page {
+    width: 620px;
+    height: 870px;
+    background-color: var(--paper-bg);
+    position: relative;
+    padding: 55px 50px 55px 75px; /* Extra left padding for red margin/ring spacing */
+    box-shadow: 5px 10px 25px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+    flex-shrink: 0;
+    user-select: none;
+    /* Paper Texture overlay */
+    background-image: 
+        /* Notebook horizontal lines */
+        var(--ruled-lines-gradient, none),
+        /* Left Margin line */
+        linear-gradient(90deg, transparent 74px, var(--margin-color) 75px, var(--margin-color) 77px, transparent 78px);
+    background-size: 100% 100%;
+}
+
+/* Page Ruled Lines (spacing-normal is 28px) */
+.notebook-page.spacing-compact {
+    --line-spacing-px: 24px;
+    --ruled-lines-gradient: repeating-linear-gradient(transparent 0px, transparent 23px, var(--line-color) 24px);
+}
+.notebook-page.spacing-normal {
+    --line-spacing-px: 29px;
+    --ruled-lines-gradient: repeating-linear-gradient(transparent 0px, transparent 28px, var(--line-color) 29px);
+}
+.notebook-page.spacing-wide {
+    --line-spacing-px: 35px;
+    --ruled-lines-gradient: repeating-linear-gradient(transparent 0px, transparent 34px, var(--line-color) 35px);
+}
+
+/* Binder stack visual depth (simulating overlapping paper sheets) */
+.notebook-page::before {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    right: -4px;
+    left: 4px;
+    top: 4px;
+    background-color: #f5f3e9;
+    z-index: -1;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+.notebook-page::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    right: -8px;
+    left: 8px;
+    top: 8px;
+    background-color: #edeae0;
+    z-index: -2;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Left/Right layout styling specifics */
+.double-page .notebook-page.page-left {
+    padding: 55px 50px 55px 75px;
+    border-radius: 8px 0 0 8px;
+    /* Red margin line on the left side of left page */
+    background-image: 
+        var(--ruled-lines-gradient, none),
+        linear-gradient(90deg, transparent 89px, var(--margin-color) 90px, var(--margin-color) 92px, transparent 93px);
+}
+
+.double-page .notebook-page.page-right {
+    /* More padding on the left for ring spacing, red margin line shifts as well */
+    padding: 55px 50px 55px 95px;
+    border-radius: 0 8px 8px 0;
+    background-image: 
+        var(--ruled-lines-gradient, none),
+        linear-gradient(90deg, transparent 109px, var(--margin-color) 110px, var(--margin-color) 112px, transparent 113px);
+    box-shadow: 15px 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* Spiral Binder in the center of Double Page Layout */
+.spiral-binder {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 40px;
+    transform: translateX(-50%);
+    z-index: 100;
+    pointer-events: none;
+    background-image: linear-gradient(90deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.3) 25%, rgba(0,0,0,0) 50%, rgba(0,0,0,0.3) 75%, rgba(0,0,0,0.1) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    padding: 20px 0;
+}
+
+.spiral-ring {
+    width: 48px;
+    height: 12px;
+    background: linear-gradient(180deg, #d1d5db 0%, #9ca3af 30%, #4b5563 60%, #e5e7eb 90%, #d1d5db 100%);
+    border-radius: 6px;
+    margin-left: -4px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3), inset 0 1px 2px rgba(255,255,255,0.8);
+    position: relative;
+}
+
+.spiral-ring::after {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 3px;
+    width: 36px;
+    height: 6px;
+    background: rgba(0,0,0,0.15);
+    border-radius: 3px;
+}
+
+/* Render pages in single view */
+.single-page {
+    flex-direction: column;
+    gap: 30px;
+}
+
+.single-page .spiral-binder {
+    display: none;
+}
+
+.single-page .notebook-page {
+    border-radius: 8px;
+    margin: 0 auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* ==========================================
+   HANDWRITTEN ENGINE GRAPHICS & TEXT
+   ========================================== */
+
+/* Ink selection variables */
+.ink-blue {
+    --pen-color: var(--ink-blue);
+    --blue-doodle: var(--ink-blue);
+}
+.ink-navy {
+    --pen-color: var(--ink-navy);
+    --blue-doodle: var(--ink-navy);
+}
+.ink-black {
+    --pen-color: var(--ink-black);
+    --blue-doodle: var(--ink-black);
+}
+
+/* Font styles selection */
+.font-caveat {
+    --handwriting-family: 'Caveat', cursive;
+}
+.font-gochi {
+    --handwriting-family: 'Gochi Hand', cursive;
+}
+.font-architect {
+    --handwriting-family: 'Architects Daughter', sans-serif;
+}
+
+/* Font sizes */
+.size-small {
+    --body-font-size: 17px;
+    --heading-font-size: 22px;
+    --line-height: 1.45;
+}
+.size-medium {
+    --body-font-size: 21px;
+    --heading-font-size: 27px;
+    --line-height: 1.35;
+}
+.size-large {
+    --body-font-size: 25px;
+    --heading-font-size: 32px;
+    --line-height: 1.25;
+}
+
+/* RENDER CONTENT */
+.page-content-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    font-family: var(--handwriting-family);
+    color: var(--pen-color);
+    font-size: var(--body-font-size);
+    line-height: var(--line-height);
+    text-align: left;
+}
+
+/* Chapter Main Title (always sits at the top margin) */
+.page-chapter-title {
+    font-family: 'Permanent Marker', cursive;
+    color: var(--red-marker);
+    font-size: 26px;
+    text-align: center;
+    margin-bottom: 24px;
+    margin-top: -10px;
+    letter-spacing: 1px;
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}
+
+.page-chapter-title::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 10%;
+    right: 10%;
+    height: 3px;
+    background-color: var(--red-marker);
+    border-radius: 4px;
+    opacity: 0.8;
+}
+
+/* Notebook Headings */
+.page-heading {
+    font-family: 'Permanent Marker', cursive;
+    color: var(--red-marker);
+    font-size: var(--heading-font-size);
+    margin-top: 18px;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+    position: relative;
+    display: table; /* Sits nicely with underline width */
+}
+
+/* Bullet list spacing */
+.notes-list {
+    list-style: none;
+    margin-bottom: 12px;
+}
+
+.notes-bullet {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 6px;
+}
+
+/* Custom hand-drawn bullets */
+.notes-bullet::before {
+    content: '•';
+    position: absolute;
+    left: 4px;
+    color: var(--pen-color);
+    font-weight: bold;
+    transform: scale(1.3);
+}
+
+/* Definition/Law blocks */
+.definition-block,
+.theorem-block,
+.law-block {
+    position: relative;
+    margin: 14px 0;
+    padding: 12px 16px;
+    border-left: 3px solid var(--red-marker);
+    background-color: rgba(190, 18, 60, 0.03);
+    border-radius: 0 8px 8px 0;
+}
+
+.definition-block-title,
+.theorem-block-title,
+.law-block-title {
+    font-family: 'Permanent Marker', cursive;
+    color: var(--red-marker);
+    font-size: calc(var(--body-font-size) + 1px);
+    margin-bottom: 4px;
+}
+
+/* Word Jitter element configuration */
+.handwritten-word {
+    display: inline-block;
+    position: relative;
+    margin-right: 0.28em;
+    text-shadow: 0.2px 0.2px 0.2px rgba(0,0,0,0.12);
+}
+
+/* Highlighter formatting */
+.highlighted-text {
+    background: linear-gradient(104deg, rgba(253,224,71,0) 0%, rgba(253,224,71,0.85) 6%, rgba(253,224,71,0.78) 94%, rgba(253,224,71,0) 100%);
+    border-radius: 4px 10px 2px 14px;
+    padding: 0 4px;
+    margin: 0 -2px;
+    display: inline-block;
+    transform: rotate(-0.5deg);
+}
+
+/* Underline decoration wrapper */
+.underlined-text {
+    position: relative;
+    display: inline-block;
+}
+
+.doodle-underline {
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    pointer-events: none;
+    opacity: 0.85;
+}
+
+/* Callouts */
+.callout-box {
+    margin: 16px 0;
+    padding: 12px 16px;
+    border-radius: 8px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    box-shadow: 2px 4px 10px rgba(0,0,0,0.05);
+}
+
+/* Callout variants */
+.callout-exam {
+    background-color: rgba(254, 243, 199, 0.5); /* Yellow */
+    border: 2px dashed #d97706;
+    --box-color: #d97706;
+}
+
+.callout-mistake {
+    background-color: rgba(254, 226, 226, 0.5); /* Red */
+    border: 2px dashed #dc2626;
+    --box-color: #dc2626;
+}
+
+.callout-trick {
+    background-color: rgba(239, 246, 255, 0.5); /* Blue */
+    border: 2px dashed #2563eb;
+    --box-color: #2563eb;
+}
+
+.callout-topic {
+    background-color: rgba(243, 232, 255, 0.5); /* Purple */
+    border: 2px dashed #9333ea;
+    --box-color: #9333ea;
+}
+
+.callout-revision {
+    background-color: rgba(236, 253, 245, 0.5); /* Green */
+    border: 2px dashed #059669;
+    --box-color: #059669;
+}
+
+.callout-weightage {
+    background-color: rgba(255, 237, 213, 0.5); /* Orange */
+    border: 2px dashed #ea580c;
+    --box-color: #ea580c;
+}
+
+.callout-badge {
+    font-family: 'Permanent Marker', cursive;
+    color: var(--box-color);
+    font-size: calc(var(--body-font-size) - 1px);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Diagrams */
+.diagram-container {
+    margin: 20px 0;
+    padding: 16px;
+    border: 2px solid rgba(0,0,0,0.1);
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    transform: rotate(0.5deg);
+}
+
+.diagram-title-label {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 16px;
+    color: var(--red-marker);
+}
+
+.diagram-canvas {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 10px;
+    width: 100%;
+}
+
+.diagram-node {
+    padding: 8px 12px;
+    border: 2px solid var(--blue-doodle);
+    background-color: var(--paper-bg);
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    position: relative;
+    box-shadow: 2px 2px 4px rgba(0,0,0,0.08);
+}
+
+.diagram-node::before {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border: 1px dashed rgba(29, 78, 216, 0.3);
+    border-radius: 10px;
+}
+
+.diagram-arrow {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    color: var(--blue-doodle);
+    font-weight: bold;
+}
+
+/* Handwritten Tables */
+.handwritten-table-container {
+    margin: 16px 0;
+    overflow-x: auto;
+    transform: rotate(-0.3deg);
+}
+
+.handwritten-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--handwriting-family);
+    color: var(--pen-color);
+}
+
+.handwritten-table th {
+    font-family: 'Permanent Marker', cursive;
+    color: var(--red-marker);
+    padding: 6px 10px;
+    border-bottom: 3px double var(--red-marker);
+    text-align: left;
+}
+
+.handwritten-table td {
+    padding: 8px 10px;
+    border-bottom: 1.5px dashed rgba(0, 0, 0, 0.15);
+}
+
+/* Doodles styling in margins */
+.margin-doodle-container {
+    position: absolute;
+    width: 45px;
+    height: 45px;
+    pointer-events: none;
+    z-index: 5;
+    opacity: 0.75;
+}
+
+.doodle-svg {
+    width: 100%;
+    height: 100%;
+}
+
+.doodle-absolute {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
